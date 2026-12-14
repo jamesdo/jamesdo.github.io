@@ -30,6 +30,52 @@ body {
 	position: relative;
 }
 
+.touchCopy {
+display: none;
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+.keyCopy {
+display: none;
+}
+
+.touchCopy {
+display: inline;
+}
+
+body {
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+height: 100vh;
+height: 100dvh;
+margin: 0;
+padding: 8px;
+}
+
+.instructions {
+flex: none;
+margin: 0 0 8px;
+font-size: min(50px, 7vw, 8vh);
+}
+
+.imageContainer {
+flex: 1;
+min-height: 0;
+position: relative;
+width: 100%;
+}
+
+.image {
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+margin-top: 0;
+object-fit: contain;
+}
+}
+
 .bongoGif {
 	position: fixed;
 	top: 0;
@@ -40,4 +86,38 @@ body {
 	max-height: 100%;
 	margin: auto;
 	overflow: auto;
+}
+
+#touchZones {
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+height: 100dvh;
+z-index: 1000;
+display: grid;
+grid-template-columns: 1fr 1fr;
+grid-template-rows: 1fr 1fr 1fr;
+}
+
+.touchZone {
+touch-action: none;
+user-select: none;
+-webkit-user-select: none;
+-webkit-touch-callout: none;
+-webkit-tap-highlight-color: transparent;
+}
+
+[data-dir="up"] { grid-column: 1 / 3; grid-row: 1; }
+[data-dir="left"] { grid-column: 1; grid-row: 2; }
+[data-dir="right"] { grid-column: 2; grid-row: 2; }
+[data-dir="down"] { grid-column: 1 / 3; grid-row: 3; }
+
+/* Touch zone divider lines, mobile mode only. Inset shadows: no layout or hit-test impact. */
+@media (max-width: 900px), (max-height: 600px) {
+[data-dir="up"] { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.07); }
+[data-dir="left"] { box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.07); }
+[data-dir="right"] { box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.07); }
+[data-dir="down"] { box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.07); }
 }

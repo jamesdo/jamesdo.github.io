@@ -31,6 +31,10 @@ function showPose (direction) {
 function tell (evt) {
   var direction = CODES[evt.which];
 
+  if (!direction) {
+    return;
+  }
+
   if (evt.type === 'keydown') {
     pressed[direction] = true;
     showPose(direction);
@@ -44,3 +48,46 @@ function tell (evt) {
 }
 
 window.onkeydown = window.onkeyup = tell;
+
+var touchPointers = {};
+
+function touchHeld (direction) {
+  return Object.keys(touchPointers).some(function(id) {
+    return touchPointers[id] === direction;
+  });
+}
+
+function touchDown (evt) {
+  var direction = evt.currentTarget.getAttribute('data-dir');
+
+  evt.preventDefault();
+  evt.currentTarget.setPointerCapture(evt.pointerId);
+  touchPointers[evt.pointerId] = direction;
+  pressed[direction] = true;
+  showPose(direction);
+}
+
+function touchUp (evt) {
+  var direction = touchPointers[evt.pointerId];
+
+  if (!direction) {
+    return;
+  }
+
+  delete touchPointers[evt.pointerId];
+
+  if (!touchHeld(direction)) {
+    pressed[direction] = false;
+  }
+
+  if (!keysPressed()) {
+    showPose(false);
+  }
+}
+
+Array.prototype.forEach.call(document.querySelectorAll('.touchZone'), function(zone) {
+  zone.addEventListener('pointerdown', touchDown);
+  zone.addEventListener('pointerup', touchUp);
+  zone.addEventListener('pointercancel', touchUp);
+  zone.addEventListener('contextmenu', function(evt) { evt.preventDefault(); });
+});
